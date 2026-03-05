@@ -163,30 +163,23 @@ const SlideCanvas: React.FC<SlideCanvasProps> = ({ data }) => {
 
       {/* Footer Area */}
       <div
-        className="slide-footer"
-        style={{ backgroundColor: theme.background === '#FFFFFF' ? '#FFFFFF' : theme.background }}
+        className="slide-footer-new"
+        style={{ 
+          backgroundColor: theme.primary,
+          borderTop: `5px solid ${theme.secondary}`
+        }}
       >
-        <div
-          className="slide-footer-pattern"
-          style={{ filter: theme.background !== '#FFFFFF' ? 'invert(1)' : 'none' }}
-        ></div>
-        <div className="slide-footer-inner">
-            <div className="slide-event-info">
-                <h3 className="slide-event-name" style={{ color: theme.primary }}>{data.eventTitle}</h3>
-                <p className="slide-event-date">{data.eventDate}</p>
-            </div>
-
-            <div className="slide-logos-container">
-                <div className="slide-flags">
-                    <div className="slide-flag slide-flag-saudi"></div>
-                    <div className="slide-flag slide-flag-uae"></div>
-                </div>
-                <div className="slide-divider"></div>
-                <div className="slide-org-info">
-                    <span className="slide-org-name" style={{ color: theme.primary }}>وزارة البيئة والمياه والزراعة</span>
-                    <span className="slide-org-name-en">Ministry of Environment Water & Agriculture</span>
-                </div>
-            </div>
+        <div className="slide-footer-new-inner">
+          <div className="slide-footer-right">
+            <span className="slide-footer-platform-name" style={{ color: theme.text }}>
+              منصة المستثمر
+            </span>
+          </div>
+          <div className="slide-footer-left">
+            <span className="slide-footer-website" style={{ color: theme.secondary }}>
+              al_investor.com
+            </span>
+          </div>
         </div>
       </div>
     </div>

@@ -942,98 +942,42 @@
 }
 
 /* Footer */
-.slide-footer {
+.slide-footer-new {
   position: relative;
   z-index: 10;
-  padding: 40px;
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+  padding: 20px 40px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
 }
 
-.slide-footer-pattern {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  transform: translateY(-100%);
-  opacity: 0.3;
-}
-
-.slide-footer-inner {
+.slide-footer-new-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
 }
 
-.slide-event-info {
-  text-align: right;
+.slide-footer-right {
+  display: flex;
+  align-items: center;
 }
 
-.slide-event-name {
-  font-size: 26px;
+.slide-footer-platform-name {
+  font-size: 28px;
   font-weight: 900;
-  line-height: 1;
-}
-
-.slide-event-date {
-  color: #9ca3af;
-  font-size: 18px;
-  font-weight: 500;
-  margin-top: 8px;
   letter-spacing: 0.05em;
+  white-space: nowrap;
 }
 
-.slide-logos-container {
+.slide-footer-left {
   display: flex;
   align-items: center;
-  gap: 32px;
 }
 
-.slide-flags {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.slide-flag {
-  width: 56px;
-  height: 36px;
-  border-radius: 4px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-.slide-flag-saudi {
-  background-color: #dc2626;
-}
-
-.slide-flag-uae {
-  background-color: #15803d;
-}
-
-.slide-divider {
-  height: 64px;
-  width: 1px;
-  background-color: #e5e7eb;
-}
-
-.slide-org-info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-}
-
-.slide-org-name {
-  font-size: 26px;
-  font-weight: 900;
-  line-height: 1.2;
-}
-
-.slide-org-name-en {
-  color: #9ca3af;
-  font-size: 12px;
-  font-weight: 500;
-  margin-top: 4px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+.slide-footer-website {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
 }
 
 /* ===================================
@@ -1322,4 +1266,95 @@
 
 .icon-button:not(.selected):hover {
   border-color: #4ade80;
+}
+
+/* ===================================
+   Logo Selector
+   =================================== */
+
+.logo-selector {
+  margin-top: 16px;
+}
+
+.logo-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.logo-option {
+  position: relative;
+  padding: 12px;
+  background-color: #0b1118;
+  border: 2px solid #1e293b;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.logo-option:hover {
+  border-color: rgba(0, 229, 255, 0.5);
+  background-color: #111b27;
+}
+
+.logo-option.selected {
+  border-color: #00e5ff;
+  background-color: rgba(0, 229, 255, 0.1);
+}
+
+.logo-option-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-option-image {
+  width: 100%;
+  height: 60px;
+  object-fit: contain;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.logo-option-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.logo-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  background-color: #00e5ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0b1118;
+  box-shadow: 0 4px 12px rgba(0, 229, 255, 0.4);
+}
+
+.logo-clear-button {
+  width: 100%;
+  padding: 12px;
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 12px;
+  color: #f87171;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logo-clear-button:hover {
+  background-color: rgba(239, 68, 68, 0.2);
 }

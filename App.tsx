@@ -3,6 +3,7 @@ import React, { useState, useRef } from 'react';
 import { SlideData, InfographicPoint, ThemeConfig, PRESET_THEMES } from './types';
 import SlideCanvas from './components/SlideCanvas';
 import IconSelector from './components/IconSelector';
+import LogoSelector from './components/LogoSelector';
 import CustomizationTab from './components/CustomizationTab';
 import ThemesTab from './components/ThemesTab';
 import { generateSlideContent } from './services/geminiService';
@@ -353,6 +354,15 @@ const App: React.FC = () => {
                                 )}
                             </label>
                         </div>
+                    </div>
+
+                    {/* Logo Selector - Pre-made Logos */}
+                    <div className="upload-group">
+                        <label className="upload-label">أو اختر من الشعارات الجاهزة</label>
+                        <LogoSelector
+                            selectedLogo={currentSlide.logoImage}
+                            onSelect={(logoUrl) => updateSlide({ logoImage: logoUrl })}
+                        />
                     </div>
 
                     <div className="upload-group">
