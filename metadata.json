@@ -1,0 +1,7 @@
+{
+  "name": "SuraBuilder - Professional Infographic Carousel Maker",
+  "description": "A high-end platform for creating professional infographics and carousels in Arabic, following a specific institutional style with AI-powered content generation.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
