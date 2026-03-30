@@ -1,29 +1,47 @@
 
 import React from 'react';
-import { SlideData, ICON_MAP } from '../types';
+import { SlideData } from '../types';
+import LucideIcon from './LucideIcon';
 import '../styles/app.css';
 
 interface SlideCanvasProps {
   data: SlideData;
 }
 
+// 6 Beautiful modern pastel palettes for the cards
+const CARD_THEMES = [
+  { bg: '#F3E8FF', text: '#6B21A8' }, // Purple
+  { bg: '#DCFCE7', text: '#15803D' }, // Green
+  { bg: '#DBEAFE', text: '#1E40AF' }, // Blue
+  { bg: '#FFEDD5', text: '#C2410C' }, // Orange
+  { bg: '#FEF9C3', text: '#A16207' }, // Yellow
+  { bg: '#FAE8FF', text: '#86198F' }  // Pink/Fuchsia
+];
+
+// Calculate YIQ contrast to ensure text is always readable against dynamic backgrounds
+function getContrastColor(hexcolor: string) {
+  const hex = hexcolor.replace('#', '');
+  const r = parseInt(hex.substr(0, 2), 16);
+  const g = parseInt(hex.substr(2, 2), 16);
+  const b = parseInt(hex.substr(4, 2), 16);
+  const yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+  return yiq >= 128 ? '#0B1118' : '#FFFFFF';
+}
+
 const SlideCanvas: React.FC<SlideCanvasProps> = ({ data }) => {
   const { theme } = data;
 
-  /**
-   * وظيفة لضمان أن الصور الخارجية تدعم CORS
-   */
+  const mainTextColor = getContrastColor(theme.background);
+  const primaryContrastColor = getContrastColor(theme.primary);
+
   const secureImageUrl = (url: string) => {
     if (!url) return '';
     if (url.startsWith('data:')) return url;
-
     try {
       const u = new URL(url);
-      if (u.hostname.includes('unsplash.com')) {
-         u.searchParams.set('v', Date.now().toString());
-      }
+      if (u.hostname.includes('unsplash.com')) u.searchParams.set('v', Date.now().toString());
       return u.toString();
-    } catch (e) {
+    } catch {
       return url;
     }
   };
@@ -32,154 +50,67 @@ const SlideCanvas: React.FC<SlideCanvasProps> = ({ data }) => {
     <div
       id="infographic-slide"
       className="slide-root"
+      dir="rtl"
       style={{
         fontFamily: "'IBM Plex Sans Arabic', sans-serif",
-        backgroundColor: theme.background
+        backgroundColor: theme.primary || '#0B1118'
       }}
     >
-      {/* Inject Custom CSS Scope */}
       <style dangerouslySetInnerHTML={{ __html: data.customCss || '' }} />
 
-      {/* Background Section */}
+      {/* Background Overlay */}
       <div className="slide-background">
-        <img
-          src={secureImageUrl(data.backgroundImage)}
-          alt="Background"
-          crossOrigin="anonymous"
-          className="slide-bg-image"
-        />
-        {/* Dynamic Color Overlays */}
-        <div
-          className="slide-overlay"
-          style={{ backgroundColor: theme.primary, opacity: 0.85 }}
-        ></div>
-        <div
-          className="slide-gradient"
-          style={{ background: `linear-gradient(to bottom, transparent 20%, ${theme.primary}E6 100%)` }}
-        ></div>
+        {data.backgroundImage && (
+          <img src={secureImageUrl(data.backgroundImage)} alt="Background" crossOrigin="anonymous" className="slide-bg-image" />
+        )}
+        <div className="slide-overlay" style={{ backgroundColor: theme.primary || '#0B1118', opacity: 0.9 }}></div>
       </div>
 
-      {/* Custom Logo Container */}
       {data.logoImage && (
         <div className="slide-logo-container">
-          <img
-            src={secureImageUrl(data.logoImage)}
-            alt="Custom Logo"
-            crossOrigin="anonymous"
-            className="slide-logo-image"
-          />
+          <img src={secureImageUrl(data.logoImage)} alt="Logo" crossOrigin="anonymous" className="slide-logo-image" />
         </div>
       )}
 
-      {/* Content Layer */}
-      <div className="slide-content">
-
-        {/* Top Info Points Grid */}
-        <div className="slide-points-grid">
-          {data.points.map((point) => (
-            <div key={point.id} className="slide-point">
-              <div
-                className="slide-point-icon"
-                style={{
-                  backgroundColor: `${theme.primary}80`,
-                  borderColor: `${theme.secondary}66`
-                }}
-              >
-                <span className="slide-point-icon-text">{ICON_MAP[point.icon] || '📍'}</span>
+      <div className="slide-content-v3">
+        {/* Points Grid at the TOP */}
+        <div className="slide-points-grid-v3">
+          {data.points.map((point, index) => (
+            <div key={point.id} className="slide-point-item-v3">
+              <div className="slide-point-icon-wrapper-v3">
+                <LucideIcon name={point.icon} size={32} color="#00e5ff" />
               </div>
-              <p
-                className="slide-point-text"
-                style={{ color: theme.text }}
-              >
-                {point.text}
-              </p>
+              <p className="slide-point-text-v3">{point.text}</p>
             </div>
           ))}
         </div>
 
-        <div className="slide-spacer"></div>
+        {/* Bottom Section: Speaker (Left) and Title (Right) */}
+        <div className="slide-bottom-row-v3">
+          {/* Speaker Card (Left in RTL) */}
+          <div className="slide-speaker-card-v3">
+            {data.speakerImage && (
+              <img src={secureImageUrl(data.speakerImage)} alt="Speaker" className="slide-speaker-img-v3" crossOrigin="anonymous" />
+            )}
+            <div className="speaker-placeholder-tag">OFFICIAL REPRESENTATIVE</div>
+          </div>
 
-        {/* Bottom Hero Section */}
-        <div className="slide-bottom-section">
-          <div className="slide-titles-container">
-            <h2
-              className="slide-headline"
-              style={{ color: theme.secondary }}
-            >
-              {data.mainTitle}
-            </h2>
-            <p
-              className="slide-highlight"
-              style={{ color: theme.text }}
-            >
-              {data.highlightText}
-            </p>
-
-            <div
-              className="slide-speaker-details"
-              style={{ borderColor: `${theme.text}33` }}
-            >
-                <p className="slide-speaker-name" style={{ color: theme.text }}>{data.speakerName}</p>
-                <p
-                  className="slide-speaker-title"
-                  style={{ color: theme.secondary }}
-                >
-                  {data.speakerTitle}
-                </p>
+          {/* Title Section (Right in RTL) */}
+          <div className="slide-title-section-v3">
+            <h2 className="slide-main-title-v3">{data.mainTitle}</h2>
+            <p className="slide-highlight-text-v3">{data.highlightText}</p>
+            <div className="slide-divider-v3"></div>
+            <div className="slide-speaker-info-v3">
+              <h3 className="slide-speaker-name-v3">{data.speakerName}</h3>
+              <p className="slide-speaker-title-v3">{data.speakerTitle}</p>
             </div>
           </div>
-
-          {/* Speaker Podium */}
-          <div className="slide-speaker-image-container">
-             <div
-              className="slide-speaker-podium"
-              style={{
-                background: `linear-gradient(to top, ${theme.text}1A, ${theme.text}33)`,
-                borderColor: `${theme.text}1A`
-              }}
-             ></div>
-             <img
-               src={secureImageUrl(data.speakerImage)}
-               alt="Speaker"
-               crossOrigin="anonymous"
-               className="slide-speaker-photo"
-             />
-             <div className="slide-speaker-logo-box">
-                <div
-                  className="slide-speaker-logo-inner"
-                  style={{ borderColor: `${theme.primary}1A` }}
-                >
-                    <span
-                      className="slide-speaker-logo-text"
-                      style={{ color: theme.primary }}
-                    >
-                      OFFICIAL REPRESENTATIVE
-                    </span>
-                </div>
-             </div>
-          </div>
         </div>
-      </div>
 
-      {/* Footer Area */}
-      <div
-        className="slide-footer-new"
-        style={{ 
-          backgroundColor: theme.primary,
-          borderTop: `5px solid ${theme.secondary}`
-        }}
-      >
-        <div className="slide-footer-new-inner">
-          <div className="slide-footer-right">
-            <span className="slide-footer-platform-name" style={{ color: theme.text }}>
-              منصة المستثمر
-            </span>
-          </div>
-          <div className="slide-footer-left">
-            <span className="slide-footer-website" style={{ color: theme.secondary }}>
-              al_investor.com
-            </span>
-          </div>
+        {/* Footer */}
+        <div className="slide-footer-v3">
+          <span className="footer-v3-platform">منصة المستثمر الاقتصادية</span>
+          <span className="footer-v3-website">al-inverstor.com</span>
         </div>
       </div>
     </div>

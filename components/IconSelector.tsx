@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { ICON_MAP } from '../types';
+import LucideIcon from './LucideIcon';
 import '../styles/app.css';
 
 interface IconSelectorProps {
@@ -11,14 +12,14 @@ interface IconSelectorProps {
 const IconSelector: React.FC<IconSelectorProps> = ({ currentIcon, onSelect }) => {
   return (
     <div className="icon-selector">
-      {Object.entries(ICON_MAP).map(([key, emoji]) => (
+      {Object.keys(ICON_MAP).map((key) => (
         <button
           key={key}
           onClick={() => onSelect(key)}
           className={`icon-button ${currentIcon === key ? 'selected' : ''}`}
           title={key}
         >
-          {emoji}
+          <LucideIcon name={key} size={20} />
         </button>
       ))}
     </div>

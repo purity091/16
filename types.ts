@@ -45,7 +45,13 @@ export const ICON_MAP: Record<string, string> = {
   GROWTH: '📈',
   AGRICULTURE: '🌱',
   INVESTMENT: '💰',
-  STRATEGY: '⚙️'
+  STRATEGY: '⚙️',
+  ENERGY: '⚡',
+  TECH: '💻',
+  HEALTH: '🏥',
+  EDUCATION: '🎓',
+  TRANSPORT: '🚛',
+  ENVIRONMENT: '🌍'
 };
 
 export const PRESET_THEMES: Record<string, ThemeConfig> = {

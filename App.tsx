@@ -77,7 +77,7 @@ const App: React.FC = () => {
    * تحويل الروابط إلى Base64 لضمان نظافة الـ Canvas وتجنب أخطاء Tainted Canvas
    */
   const convertUrlToBase64 = async (url: string): Promise<string> => {
-    if (!url || url.startsWith('data:')) return url;
+    if (!url || url === '' || url.startsWith('data:')) return url;
     try {
       const response = await fetch(url, { 
         mode: 'cors',
@@ -108,48 +108,36 @@ const App: React.FC = () => {
     setDownloadError(null);
 
     try {
-      // 1. الانتظار حتى تحميل جميع الخطوط لضمان دقة النص العربي
-      await document.fonts.ready;
-      
-      // 2. تحويل الصور يدوياً لضمان التوافق الكامل
-      const images = Array.from(node.querySelectorAll('img'));
-      const originalSrcs = new Map<HTMLImageElement, string>();
-
-      for (const img of images) {
-        if (img.src && !img.src.startsWith('data:')) {
-          originalSrcs.set(img, img.src);
-          const b64 = await convertUrlToBase64(img.src);
-          if (b64.startsWith('data:')) {
-            img.src = b64;
-          }
-        }
-      }
-
-      // 3. انتظار قصير للتأكد من استقرار الـ DOM
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
-      // 4. تصدير الصورة كـ PNG باستخدام Blob لضمان الجودة العالية والاستقرار
-      const blob = await toBlob(node, {
+      // 1. تأمين نظافة الـ DOM وإعداد خيارات التصدير المتوافقة مع V3
+      const exportOptions = {
         pixelRatio: 2,
         cacheBust: true,
-        backgroundColor: currentSlide.theme.background,
+        backgroundColor: currentSlide.theme.primary || '#0B1118',
         width: 1080,
         height: 1620,
         style: {
           transform: 'none',
           borderRadius: '0'
-        }
-      });
-      
-      if (!blob) throw new Error("فشل توليد بيانات الصورة.");
+        },
+        // تجاوز مشاكل الصور المفقودة أو العالقة
+        canvasWidth: 1080,
+        canvasHeight: 1620,
+        skipFonts: false
+      };
 
-      // استعادة الروابط الأصلية
-      originalSrcs.forEach((src, img) => {
-        img.src = src;
-      });
+      // 2. الانتظار حتى استقرار الخطوط العربية
+      await document.fonts.ready;
+      
+      // 3. انتظار قصير إضافي
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      // 4. التصدير المباشر كـ PNG
+      const dataUrl = await toBlob(node, exportOptions);
+      
+      if (!dataUrl) throw new Error("فشل توليد بيانات الصورة. قد يكون المتصفح مشغولاً أو هناك مشكلة في الذاكرة.");
 
       const safeTitle = currentSlide.mainTitle.replace(/[^\u0600-\u06FF\s]/g, '').trim().slice(0, 20) || 'Design';
-      download(blob, `SuraBuilder-${safeTitle}.png`, 'image/png');
+      download(dataUrl, `SuraBuilder-${safeTitle}.png`, 'image/png');
       
     } catch (error: any) {
       console.error('Export error details:', error);
@@ -160,12 +148,8 @@ const App: React.FC = () => {
       } else if (typeof error === 'string') {
         msg = error;
       } else if (error && typeof error === 'object') {
-        // فك تشفير الكائن الغامض [object Object]
-        try {
-          msg = error.message || JSON.stringify(error);
-        } catch (e) {
-          msg = "خطأ في معالجة الموارد (CORS أو الذاكرة).";
-        }
+        // فك تشفير الكائن الغامض بشكل أفضل
+        msg = error.message || error.toString?.() || "خطأ في معالجة الموارد (CORS أو الذاكرة).";
       }
 
       setDownloadError(msg);

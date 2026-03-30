@@ -9,7 +9,7 @@ export const generateSlideContent = async (topic: string) => {
   Include:
   - A main title (short and catchy).
   - A highlight text (a statistic or key takeaway).
-  - 6 informational points, each with a short sentence (max 12 words) and a suggested icon category from [TRADE, PARTNERSHIP, GROWTH, AGRICULTURE, INVESTMENT, STRATEGY].
+  - 6 informational points, each with a short sentence (max 12 words) and a suggested icon category from [TRADE, PARTNERSHIP, GROWTH, AGRICULTURE, INVESTMENT, STRATEGY, ENERGY, TECH, HEALTH, EDUCATION, TRANSPORT, ENVIRONMENT].
   - A speaker name and title related to the topic.
   - An event name and a date.`;
 
